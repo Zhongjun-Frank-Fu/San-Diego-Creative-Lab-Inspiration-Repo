@@ -1,0 +1,125 @@
+/* ─── Theme ───────────────────────────────────────────── */
+:root {
+  --bg: #0a0a10;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #262636;
+  --border-h: #3a3a50;
+  --text: #eeeae6;
+  --text2: #908e98;
+  --text3: #5e5c68;
+  --pink: #ec4899;
+  --purple: #a855f7;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --grad: linear-gradient(135deg, var(--pink), var(--purple));
+  --r: 14px;
+  --rs: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Noto Sans SC","SF Pro",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+/* ─── Layout ──────────────────────────────────────────── */
+.app { max-width:780px; margin:0 auto; padding:36px 20px 80px; }
+
+/* ─── Header ──────────────────────────────────────────── */
+.header { text-align:center; margin-bottom:36px; position:relative; }
+.header::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; height:300px; background:radial-gradient(ellipse,rgba(168,85,247,.1),transparent 70%); pointer-events:none; }
+.header .logo { font-size:42px; margin-bottom:4px; }
+.header h1 { font-size:30px; font-weight:800; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.header p { color:var(--text2); font-size:14px; margin-top:4px; }
+
+/* ─── Key Bar ─────────────────────────────────────────── */
+.key-bar { display:flex; gap:10px; margin-bottom:28px; padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r); }
+.key-bar input { flex:1; background:var(--bg); border:1px solid var(--border); border-radius:var(--rs); padding:8px 12px; color:var(--text); font-family:monospace; font-size:13px; outline:none; }
+.key-bar input:focus { border-color:var(--purple); }
+.key-bar .status { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text3); white-space:nowrap; }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--text3); transition:.2s; }
+.dot.active { background:var(--green); box-shadow:0 0 8px rgba(34,197,94,.4); }
+
+/* ─── Error ───────────────────────────────────────────── */
+.error-msg { padding:12px 16px; background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); border-radius:var(--r); color:#f87171; font-size:13px; margin-bottom:14px; }
+.error-msg.hidden { display:none; }
+
+/* ─── Input Area ──────────────────────────────────────── */
+.input-area { margin-bottom:20px; }
+.input-area label { font-size:13px; color:var(--text2); margin-bottom:8px; display:block; font-weight:500; }
+.input-area textarea { width:100%; min-height:70px; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r); color:var(--text); font:inherit; font-size:15px; resize:vertical; outline:none; transition:.2s; }
+.input-area textarea:focus { border-color:var(--purple); }
+
+/* ─── Inspiration Pills ──────────────────────────────── */
+.inspo-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:24px; }
+.inspo-btn { padding:5px 14px; background:var(--surface); border:1px solid var(--border); border-radius:100px; color:var(--text2); font-size:12px; cursor:pointer; transition:.2s; }
+.inspo-btn:hover { border-color:var(--border-h); color:var(--text); background:var(--surface2); }
+
+/* ─── Style Picker ────────────────────────────────────── */
+.style-picker { margin-bottom:24px; }
+.style-picker label { font-size:13px; color:var(--text2); margin-bottom:10px; display:block; font-weight:500; }
+.style-grid { display:flex; gap:8px; flex-wrap:wrap; }
+.style-btn { display:flex; align-items:center; gap:8px; padding:8px 16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--rs); cursor:pointer; transition:.2s; }
+.style-btn:hover { border-color:var(--border-h); }
+.style-btn.active { border-color:var(--purple); background:rgba(168,85,247,.08); }
+.style-preview { font-size:18px; font-weight:900; line-height:1; }
+.style-label { font-size:13px; color:var(--text2); }
+.style-btn.active .style-label { color:var(--text); }
+
+/* ─── Go Button ───────────────────────────────────────── */
+.go-btn { width:100%; padding:14px; background:var(--grad); border:none; border-radius:var(--r); color:#fff; font-size:16px; font-weight:600; cursor:pointer; transition:.2s; margin-bottom:28px; }
+.go-btn:hover { opacity:.9; }
+.go-btn:active { transform:scale(.98); }
+.go-btn:disabled { opacity:.3; cursor:not-allowed; transform:none; }
+
+/* ─── Workspace ───────────────────────────────────────── */
+.workspace { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
+.workspace.hidden { display:none; }
+
+/* Progress */
+.progress-bar { display:flex; align-items:center; gap:0; padding:14px 20px; border-bottom:1px solid var(--border); }
+.prog-step { width:28px; height:4px; background:var(--border); border-radius:2px; transition:.3s; }
+.prog-step + .prog-step { margin-left:4px; }
+.prog-step.active { background:var(--purple); }
+.prog-step.current { background:var(--pink); box-shadow:0 0 8px rgba(236,72,153,.4); }
+.progress-label { margin-left:14px; font-size:12px; color:var(--text2); flex:1; }
+.mood-tag { margin-left:auto; padding:2px 10px; border-radius:100px; font-size:11px; font-weight:500; }
+.mood-ironic { background:rgba(245,158,11,.12); color:var(--amber); }
+.mood-relatable { background:rgba(59,130,246,.12); color:var(--blue); }
+.mood-chaotic { background:rgba(239,68,68,.12); color:var(--red); }
+.mood-wholesome { background:rgba(34,197,94,.12); color:var(--green); }
+.mood-funny { background:rgba(168,85,247,.12); color:var(--purple); }
+
+/* Canvas area */
+.canvas-area { padding:20px; display:flex; justify-content:center; background:var(--bg); }
+.canvas-area canvas { max-width:100%; border-radius:var(--rs); display:block; }
+
+/* Edit bar */
+.edit-bar { padding:16px 20px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.edit-bar label { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; display:block; }
+.edit-bar input { width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:var(--rs); color:var(--text); font-size:14px; font-weight:700; outline:none; }
+.edit-bar input:focus { border-color:var(--purple); }
+
+/* Action bar */
+.action-bar { padding:14px 20px; border-top:1px solid var(--border); display:flex; gap:10px; }
+.action-bar.hidden { display:none; }
+.action-bar button { padding:8px 20px; border-radius:var(--rs); font-size:13px; font-weight:500; cursor:pointer; transition:.2s; border:1px solid var(--border); }
+.btn-download { background:var(--grad); border:none; color:#fff; flex:1; }
+.btn-download:hover { opacity:.9; }
+.btn-regen { background:var(--surface2); color:var(--text2); }
+.btn-regen:hover { border-color:var(--border-h); color:var(--text); }
+
+/* ─── Footer ──────────────────────────────────────────── */
+.footer { margin-top:40px; text-align:center; color:var(--text3); font-size:12px; }
+.footer a { color:var(--purple); text-decoration:none; }
+
+/* ─── Utilities ───────────────────────────────────────── */
+.hidden { display:none!important; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation:fadeIn .4s ease-out; }
+
+@media(max-width:600px) {
+  .app { padding:24px 14px 60px; }
+  .header h1 { font-size:24px; }
+  .edit-bar { grid-template-columns:1fr; }
+  .style-grid { gap:6px; }
+}

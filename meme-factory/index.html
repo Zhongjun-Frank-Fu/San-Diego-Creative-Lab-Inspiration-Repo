@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Meme 工厂 — Build with TRAE & Z.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🏭</div>
+    <h1>AI Meme 工厂</h1>
+    <p>输入话题或心情 → GLM-5 生成搞笑文案 → CogView-4 生成背景 → Canvas 合成 meme</p>
+  </div>
+
+  <!-- API Key -->
+  <div class="key-bar">
+    <input type="password" id="apiKeyInput" placeholder="粘贴你的 Z.ai API Key...">
+    <div class="status"><div class="dot" id="keyDot"></div><span>Z.ai</span></div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-msg hidden" id="errorMsg"></div>
+
+  <!-- Topic Input -->
+  <div class="input-area">
+    <label>💡 输入一个话题或心情</label>
+    <textarea id="topicInput" placeholder="写代码 debug&#10;周一早起&#10;期末考试&#10;deadline 赶不完&#10;外卖送错了"></textarea>
+  </div>
+
+  <!-- Inspiration pills -->
+  <div class="inspo-row" id="inspirations">
+    <button class="inspo-btn" data-topic="写代码 debug">🐛 Debug</button>
+    <button class="inspo-btn" data-topic="周一早起上课">😴 周一早起</button>
+    <button class="inspo-btn" data-topic="期末考试">📝 考试</button>
+    <button class="inspo-btn" data-topic="deadline tomorrow">⏰ Deadline</button>
+    <button class="inspo-btn" data-topic="being an adult is overrated">🧑‍💼 成年人</button>
+    <button class="inspo-btn" data-topic="WiFi断了">📶 WiFi 断了</button>
+    <button class="inspo-btn" data-topic="刚发工资又月光了">💸 月光族</button>
+    <button class="inspo-btn" data-topic="social anxiety at parties">🎉 社恐派对</button>
+  </div>
+
+  <!-- Style Picker -->
+  <div class="style-picker">
+    <label>🎨 Meme 样式</label>
+    <div class="style-grid" id="styleContainer">
+      <!-- JS renders -->
+    </div>
+  </div>
+
+  <!-- Go Button -->
+  <button class="go-btn" id="goBtn" disabled>生成 Meme ⚡</button>
+
+  <!-- Workspace -->
+  <div class="workspace hidden" id="workspace">
+
+    <!-- Progress -->
+    <div class="progress-bar">
+      <div class="prog-step" data-step="1"></div>
+      <div class="prog-step" data-step="2"></div>
+      <div class="prog-step" data-step="3"></div>
+      <div class="prog-step" data-step="4"></div>
+      <span class="progress-label" id="progressLabel">准备中...</span>
+      <span class="mood-tag" id="moodTag"></span>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-area">
+      <canvas id="memeCanvas"></canvas>
+    </div>
+
+    <!-- Editable text -->
+    <div class="edit-bar">
+      <div>
+        <label>上方文字</label>
+        <input type="text" id="topEdit" placeholder="上方文字...">
+      </div>
+      <div>
+        <label>下方文字</label>
+        <input type="text" id="bottomEdit" placeholder="下方文字...">
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-bar hidden" id="actionBar">
+      <button class="btn-regen" id="regenerateBtn">🔄 换个文案</button>
+      <button class="btn-download" id="downloadBtn">⬇️ 下载 Meme</button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Build with <a href="https://trae.ai">TRAE</a> &
+    <a href="https://z.ai">Z.ai</a> · GLM-5 + CogView-4 + Canvas API
+  </div>
+
+</div>
+
+<script type="module">
+  import { init } from "./js/app.js";
+  init();
+</script>
+
+</body>
+</html>

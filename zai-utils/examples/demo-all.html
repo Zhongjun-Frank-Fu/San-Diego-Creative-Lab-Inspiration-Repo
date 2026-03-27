@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zai-utils — API 能力速览</title>
+<style>
+  :root { --bg:#0e0e14; --s:#16161f; --b:#2a2a3a; --t:#e8e6e3; --t2:#9a98a0; --ac:#4a7dff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--t); padding:24px; }
+  h1 { font-size:24px; margin-bottom:8px; }
+  .subtitle { color:var(--t2); margin-bottom:32px; font-size:14px; }
+  .setup { background:var(--s); border:1px solid var(--b); border-radius:12px; padding:20px; margin-bottom:32px; }
+  .setup label { font-size:13px; color:var(--t2); display:block; margin-bottom:6px; }
+  .setup input { width:100%; padding:10px 14px; background:var(--bg); border:1px solid var(--b); border-radius:8px; color:var(--t); font-family:monospace; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .card { background:var(--s); border:1px solid var(--b); border-radius:12px; padding:20px; }
+  .card h2 { font-size:16px; margin-bottom:4px; }
+  .card .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; margin-bottom:12px; }
+  .tag.chat { background:rgba(74,125,255,.15); color:var(--ac); }
+  .tag.img { background:rgba(245,158,11,.15); color:#f59e0b; }
+  .tag.vis { background:rgba(236,72,153,.15); color:#ec4899; }
+  .tag.emb { background:rgba(16,185,129,.15); color:#10b981; }
+  .tag.tool { background:rgba(239,68,68,.15); color:#ef4444; }
+  textarea { width:100%; padding:10px; background:var(--bg); border:1px solid var(--b); border-radius:8px; color:var(--t); font-family:inherit; font-size:13px; resize:vertical; min-height:60px; }
+  button { padding:8px 16px; background:var(--ac); color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:13px; margin-top:8px; }
+  button:hover { opacity:.85; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  .output { margin-top:12px; padding:12px; background:var(--bg); border:1px solid var(--b); border-radius:8px; font-size:13px; color:var(--t2); min-height:40px; white-space:pre-wrap; word-break:break-word; max-height:300px; overflow-y:auto; }
+  .output img { max-width:100%; border-radius:8px; margin-top:8px; }
+  .loading { color:var(--ac); }
+</style>
+</head>
+<body>
+
+<h1>⚡ zai-utils API 能力速览</h1>
+<p class="subtitle">输入你的 Z.ai API Key, 然后逐个测试 5 种 API 能力</p>
+
+<!-- API Key 输入 -->
+<div class="setup">
+  <label>Z.ai API Key</label>
+  <input type="password" id="apiKeyInput" placeholder="粘贴你的 API Key...">
+</div>
+
+<div class="grid">
+
+  <!-- 1. Chat -->
+  <div class="card">
+    <h2>💬 GLM-5 Chat</h2>
+    <span class="tag chat">chat.js</span>
+    <textarea id="chatInput" placeholder="试试: 用三句话解释量子计算">用三句话解释量子计算</textarea>
+    <button onclick="testChat()">发送 (流式)</button>
+    <div class="output" id="chatOutput">等待输入...</div>
+  </div>
+
+  <!-- 2. Image -->
+  <div class="card">
+    <h2>🎨 CogView-4 图片</h2>
+    <span class="tag img">image.js</span>
+    <textarea id="imageInput" placeholder="试试: 一只戴墨镜的柴犬在冲浪">一只戴墨镜的柴犬在冲浪</textarea>
+    <button onclick="testImage()">生成图片</button>
+    <div class="output" id="imageOutput">等待输入...</div>
+  </div>
+
+  <!-- 3. Vision -->
+  <div class="card">
+    <h2>👁️ GLM-4.6V 视觉</h2>
+    <span class="tag vis">vision.js</span>
+    <input type="file" id="visionFile" accept="image/*" style="margin-bottom:8px">
+    <textarea id="visionQuestion" placeholder="问题: 描述这张图片的内容">描述这张图片的内容</textarea>
+    <button onclick="testVision()">分析图片</button>
+    <div class="output" id="visionOutput">上传一张图片试试...</div>
+  </div>
+
+  <!-- 4. Embeddings -->
+  <div class="card">
+    <h2>📐 Embeddings 相似度</h2>
+    <span class="tag emb">embed.js</span>
+    <textarea id="embedInput" placeholder='输入 3 个词, 逗号分隔&#10;试试: 猫,狗,汽车'>猫,狗,汽车</textarea>
+    <button onclick="testEmbed()">计算相似度</button>
+    <div class="output" id="embedOutput">输入几个词, 看看它们的语义距离...</div>
+  </div>
+
+  <!-- 5. Tool Calling -->
+  <div class="card">
+    <h2>🔧 Tool Calling</h2>
+    <span class="tag tool">tools.js</span>
+    <textarea id="toolInput" placeholder="试试: 帮我做一个记录猫咪体重的追踪器">帮我做一个记录猫咪体重的追踪器</textarea>
+    <button onclick="testTools()">拆解需求</button>
+    <div class="output" id="toolOutput">GLM-5 会自动调用 create_component tool...</div>
+  </div>
+
+</div>
+
+<!-- 引入 zai-utils (ES Module) -->
+<script type="module">
+import {
+  setApiKey, chatStream, chatComplete,
+  generateImage, describeImage, fileToBase64, compressImage,
+  getEmbeddings, cosineSim,
+  chatWithTools, defineTool,
+} from "./zai-utils/index.js";
+
+// 暴露到 window 给 onclick 使用
+window._zai = {
+  setApiKey, chatStream, chatComplete,
+  generateImage, describeImage, fileToBase64, compressImage,
+  getEmbeddings, cosineSim,
+  chatWithTools, defineTool,
+};
+
+// API Key 输入联动
+document.getElementById("apiKeyInput").addEventListener("input", (e) => {
+  setApiKey(e.target.value.trim());
+});
+</script>
+
+<script>
+function $(id) { return document.getElementById(id); }
+function show(id, html) { $(id).innerHTML = html; }
+
+// ─── 1. Chat (流式) ──────────────────────────────────────
+window.testChat = async function() {
+  const input = $("chatInput").value.trim();
+  if (!input) return;
+  show("chatOutput", '<span class="loading">思考中...</span>');
+  $("chatOutput").textContent = "";
+  try {
+    await window._zai.chatStream(input, {
+      onChunk: (token) => { $("chatOutput").textContent += token; },
+      onDone: () => {},
+    });
+  } catch (e) {
+    show("chatOutput", `❌ ${e.message}`);
+  }
+};
+
+// ─── 2. Image ────────────────────────────────────────────
+window.testImage = async function() {
+  const input = $("imageInput").value.trim();
+  if (!input) return;
+  show("imageOutput", '<span class="loading">生成中 (约 10-30 秒)...</span>');
+  try {
+    const { url } = await window._zai.generateImage(input);
+    show("imageOutput", `<img src="${url}" alt="generated">`);
+  } catch (e) {
+    show("imageOutput", `❌ ${e.message}`);
+  }
+};
+
+// ─── 3. Vision ───────────────────────────────────────────
+window.testVision = async function() {
+  const file = $("visionFile").files[0];
+  if (!file) { show("visionOutput", "请先选择一张图片"); return; }
+  const question = $("visionQuestion").value.trim() || "描述这张图片";
+  show("visionOutput", '<span class="loading">分析中...</span>');
+  try {
+    const base64 = await window._zai.compressImage(file);
+    const { text } = await window._zai.describeImage(base64, question);
+    show("visionOutput", text);
+  } catch (e) {
+    show("visionOutput", `❌ ${e.message}`);
+  }
+};
+
+// ─── 4. Embeddings ───────────────────────────────────────
+window.testEmbed = async function() {
+  const words = $("embedInput").value.split(",").map(w => w.trim()).filter(Boolean);
+  if (words.length < 2) { show("embedOutput", "至少输入 2 个词"); return; }
+  show("embedOutput", '<span class="loading">计算向量中...</span>');
+  try {
+    const { vectors } = await window._zai.getEmbeddings(words);
+    let html = `向量维度: ${vectors[0].length}\n\n相似度矩阵:\n`;
+    for (let i = 0; i < words.length; i++) {
+      for (let j = i + 1; j < words.length; j++) {
+        const sim = window._zai.cosineSim(vectors[i], vectors[j]);
+        html += `  "${words[i]}" ↔ "${words[j]}" = ${(sim * 100).toFixed(1)}%\n`;
+      }
+    }
+    show("embedOutput", html);
+  } catch (e) {
+    show("embedOutput", `❌ ${e.message}`);
+  }
+};
+
+// ─── 5. Tool Calling ─────────────────────────────────────
+window.testTools = async function() {
+  const input = $("toolInput").value.trim();
+  if (!input) return;
+  show("toolOutput", '<span class="loading">拆解需求中...</span>');
+  try {
+    const tools = [
+      window._zai.defineTool("create_component", "创建一个 UI 组件", {
+        type: "object",
+        properties: {
+          name: { type: "string", description: "组件名称" },
+          type: { type: "string", enum: ["form", "list", "card", "dashboard", "layout"], description: "组件类型" },
+          description: { type: "string", description: "组件功能描述" },
+          fields: { type: "array", items: { type: "string" }, description: "表单字段列表" },
+        },
+        required: ["name", "type", "description"],
+      }),
+    ];
+    const { text, toolCalls } = await window._zai.chatWithTools(input, {
+      tools,
+      system: "你是一个 UI 架构师。根据用户需求，调用 create_component 工具来拆解所需的组件。每个功能模块对应一个组件。",
+    });
+    let html = `📋 拆解出 ${toolCalls.length} 个组件:\n\n`;
+    toolCalls.forEach((tc, i) => {
+      const a = tc.function.arguments;
+      html += `${i + 1}. [${a.type}] ${a.name}\n   ${a.description}\n`;
+      if (a.fields) html += `   字段: ${a.fields.join(", ")}\n`;
+      html += "\n";
+    });
+    if (text) html += `\n💬 补充说明: ${text}`;
+    show("toolOutput", html);
+  } catch (e) {
+    show("toolOutput", `❌ ${e.message}`);
+  }
+};
+</script>
+
+</body>
+</html>

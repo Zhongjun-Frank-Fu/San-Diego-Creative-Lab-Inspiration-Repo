@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe 翻译器 — Build with TRAE & Z.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🌊</div>
+    <h1>Vibe 翻译器</h1>
+    <p>输入任意文字，选择一种氛围，让 AI 帮你 "翻译" 成完全不同的风格</p>
+  </div>
+
+  <!-- API Key -->
+  <div class="key-bar">
+    <input type="password" id="apiKeyInput" placeholder="粘贴你的 Z.ai API Key...">
+    <div class="status">
+      <div class="dot" id="keyDot"></div>
+      <span>Z.ai</span>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-msg hidden" id="errorMsg"></div>
+
+  <!-- Input -->
+  <div class="input-section">
+    <label for="userInput">✏️ 输入原文</label>
+    <textarea id="userInput" placeholder="在这里输入你想要 &quot;翻译&quot; 的文字...&#10;&#10;例如: 明天开会别迟到&#10;例如: 这个外卖真好吃&#10;例如: I'm so tired from coding all day"></textarea>
+    <div class="char-count" id="charCount">0 字</div>
+  </div>
+
+  <!-- Vibe Picker -->
+  <div class="vibe-picker">
+    <label>🎨 选择氛围</label>
+    <div class="vibes" id="vibeContainer">
+      <!-- JS 动态渲染 -->
+    </div>
+  </div>
+
+  <!-- Go Button -->
+  <button class="go-btn" id="goBtn" disabled>开始 Vibe 翻译 ⚡</button>
+
+  <!-- Result -->
+  <div class="result hidden" id="result">
+    <div class="result-header">
+      <span class="vibe-tag" id="resultVibeTag"></span>
+      <button class="copy-btn" id="copyBtn">复制</button>
+    </div>
+    <div class="result-text" id="resultText"></div>
+    <div class="image-result" id="imageArea"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Build with <a href="https://trae.ai" target="_blank">TRAE</a> &
+    <a href="https://z.ai" target="_blank">Z.ai</a> · Hackathon @ San Diego
+    <br>GLM-5 · CogView-4 · 零外部依赖
+  </div>
+
+</div>
+
+<!-- App Entry -->
+<script type="module">
+  import { init } from "./js/app.js";
+  init();
+</script>
+
+</body>
+</html>
